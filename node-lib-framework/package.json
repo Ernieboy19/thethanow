@@ -1,0 +1,14 @@
+{
+  "name": "node-lib-framework",
+  "version": "0.1.0",
+  "description": "A scaffolded Node.js library framework",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}

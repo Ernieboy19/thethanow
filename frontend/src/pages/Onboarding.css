@@ -1,0 +1,185 @@
+/* frontend/src/pages/Onboarding.css */
+
+.onboarding-screen {
+  position: relative;
+  min-height: 100vh;
+  width: 100vw;
+  background-color: #06090f; /* Matching Screen 1 */
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.onboarding-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/bg-motion.png'); /* Re-using Screen 1 asset for consistency */
+  background-size: cover;
+  background-position: center;
+  opacity: 0.15; /* Subtler than splash screen to not distract from content */
+  z-index: 0;
+}
+
+.onboarding-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 600px;
+  padding: 48px 24px;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.onboarding-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.app-name {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #4ecdc4; /* Matching green accent */
+  margin: 0 0 8px 0;
+}
+
+.app-subtitle {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.onboarding-main {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-title {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+.description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0 0 40px 0;
+  text-align: left;
+}
+
+.feature-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.feature-card {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.feature-card:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background-color: rgba(78, 205, 196, 0.1);
+  color: #4ecdc4;
+  flex-shrink: 0;
+}
+
+.feature-text h3 {
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0 0 6px 0;
+  color: #ffffff;
+}
+
+.feature-text p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0;
+  font-weight: 300;
+}
+
+.onboarding-footer {
+  text-align: center;
+  margin-top: auto;
+}
+
+.footer-text {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0 0 24px 0;
+  letter-spacing: 0.02em;
+}
+
+.continue-btn {
+  width: 100%;
+  background-color: #4ecdc4;
+  color: #06090f;
+  border: none;
+  border-radius: 30px;
+  padding: 16px 24px;
+  font-family: 'Poppins', 'Inter', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+}
+
+.continue-btn:hover {
+  background-color: #43b3ab;
+}
+
+.continue-btn:active {
+  transform: scale(0.98);
+}
+
+/* Responsive constraints */
+@media (max-width: 400px) {
+  .main-title {
+    font-size: 1.75rem;
+  }
+  .onboarding-content {
+    padding: 32px 20px;
+  }
+  .feature-card {
+    padding: 16px;
+    gap: 12px;
+  }
+}

@@ -1,0 +1,192 @@
+/* ============================================
+   SCREEN 1 — Splash / Launch Screen
+   ============================================ */
+
+/* ---------- Full-screen container ---------- */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #06090f;
+  cursor: default;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- Interactive particle canvas ---------- */
+.splash-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* ---------- Background image layer (atmospheric depth) ---------- */
+.splash-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url('/assets/bg-motion.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.25;
+  z-index: 0;
+}
+
+/* ---------- Foreground content ---------- */
+.splash-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+}
+
+/* ---------- Logo button ---------- */
+.splash-logo-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-logo-btn:focus-visible {
+  outline: 2px solid rgba(78, 205, 196, 0.5);
+  outline-offset: 16px;
+  border-radius: 50%;
+}
+
+/* ---------- 3D wrapper ---------- */
+.splash-logo-3d {
+  perspective: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Logo image ---------- */
+.splash-logo-img {
+  width: 220px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 24px rgba(78, 205, 196, 0.25))
+          drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+  animation: logo-float 4s ease-in-out infinite;
+  transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              filter  0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Float animation — gentle 3D bob */
+@keyframes logo-float {
+  0%, 100% {
+    transform: translateY(0) rotateX(0deg) rotateY(0deg);
+  }
+  25% {
+    transform: translateY(-10px) rotateX(2deg) rotateY(-3deg);
+  }
+  50% {
+    transform: translateY(-16px) rotateX(-1deg) rotateY(2deg);
+  }
+  75% {
+    transform: translateY(-8px) rotateX(1.5deg) rotateY(-1.5deg);
+  }
+}
+
+/* Hover — lift + stronger glow */
+.splash-logo-btn:hover .splash-logo-img {
+  transform: translateY(-20px) rotateX(4deg) scale(1.03);
+  filter: drop-shadow(0 16px 40px rgba(78, 205, 196, 0.4))
+          drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+  animation-play-state: paused;
+}
+
+/* Active / click — press down */
+.splash-logo-btn:active .splash-logo-img {
+  transform: translateY(-4px) scale(0.97);
+  filter: drop-shadow(0 4px 16px rgba(78, 205, 196, 0.3))
+          drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+  animation-play-state: paused;
+}
+
+/* ---------- Tagline ---------- */
+.splash-tagline {
+  font-family: 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.82);
+  text-align: center;
+  margin: 0;
+  padding: 0 24px;
+  line-height: 1.6;
+  animation: tagline-fade 2s ease-out 0.5s both;
+}
+
+@keyframes tagline-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+
+/* Tablets */
+@media (max-width: 768px) {
+  .splash-logo-img {
+    width: 180px;
+  }
+  .splash-tagline {
+    font-size: 1.05rem;
+  }
+  .splash-content {
+    gap: 28px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+  .splash-logo-img {
+    width: 150px;
+  }
+  .splash-tagline {
+    font-size: 0.95rem;
+    letter-spacing: 0.03em;
+  }
+  .splash-content {
+    gap: 22px;
+  }
+}
+
+/* Large desktop */
+@media (min-width: 1440px) {
+  .splash-logo-img {
+    width: 260px;
+  }
+  .splash-tagline {
+    font-size: 1.4rem;
+  }
+}
